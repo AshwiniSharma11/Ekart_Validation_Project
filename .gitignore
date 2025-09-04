@@ -1,0 +1,26 @@
+# Ignore Python cache files
+__pycache__/
+*.pyc
+
+# # Ignore logs
+# logs/
+# *.log
+
+# Ignore config and secrets
+config.ini
+*.env
+
+# Ignore Dump Files
+Project_dump_files/
+*.csv
+
+# Ignore Incoming & Outgoing file folders
+files/
+*.csv
+
+files/Error_Files/
+*.csv
+
+files/s3_orderfiles/
+*.csv
+

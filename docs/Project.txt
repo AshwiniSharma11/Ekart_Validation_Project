@@ -1,0 +1,45 @@
+*** This is a Project intended for learning and getting hands-on exposure/familiarity to/with various tools & services used
+in a Production environment.
+Will add & use different such tools in the future as learning goes on.
+***
+
+
+Project Outline:
+There is an ecommerce application based out of Mumbai and Banglore. Multiple transaction files will be coming in S3 daily [incoming_files].
+We need to Validate the files by conducting some tests/checks then store the successful and rejected files in seperate folder.
+Additionally, we need to create a seperate csv file in rejected folder with the records due to which the error occured.
+It should have the record + error reason column as well. Where if Multiple errors, will be mentioned together seperated by ";"
+[Means we need to test through all the records line by line and append the faulty record to the new error.csv file]
+At the end when the entire process is done send a mail to business regarding the validation. As,
+Validation Report {Date}
+We strored {count successful records} Successful Records
+We strored {count error records} Rejected Records
+
+Additionaly we can check if we can add the error files as attachments. [Maybe not since it will cost more for data transfer through s3]
+-- Haven't tried AWS SMS service yet. Currently using smtplib.
+
+Validation Rules:
+    1. Date check - date<current date
+    2. Product id in product id of master list
+    3. Sales price = product quant x price [from the master's list]
+    4. city in bangalore or mumbai
+    
+    ignoring - order of order id and null values [For Now]
+    
+    Post validation file process:
+    1. go through all the records
+    2. success file - success file in s3
+    3. error record - rejected file s3 > will append error flags with the distinct error after the loop runs completely will upload file
+    4. And, append the errors with the record in a new column
+
+-------------------------------
+fully functioning project complete
+
+Making it modular for ease of use and understanding and future scalability
+
+Files/Components:
+1. Config.ini 
+2. s3_files_scrpits.py
+3. Functions.py
+4. Validations_scripts.py 
+5. Email_script.py 
